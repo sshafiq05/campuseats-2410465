@@ -1,4 +1,8 @@
-function MenuList({ items, onAdd }) {
+import { useCart } from "../hooks/useCart.js";
+
+function MenuList({ items }) {
+  const { addToCart } = useCart();
+
   if (!items || items.length === 0) {
     return <p className="muted">No menu items available.</p>;
   }
@@ -15,7 +19,7 @@ function MenuList({ items, onAdd }) {
 
           {item.popular && <p className="muted">Popular item</p>}
 
-          <button type="button" className="btn" onClick={() => onAdd(item)}>
+          <button type="button" className="btn" onClick={() => addToCart(item)}>
             Add to cart
           </button>
         </article>

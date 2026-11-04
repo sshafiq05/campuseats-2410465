@@ -1,4 +1,6 @@
-function VendorCard({ vendor, isSelected, onSelect }) {
+import { Link } from "react-router";
+
+function VendorCard({ vendor }) {
   return (
     <article className="card vendor-card" aria-label={vendor.name}>
       <div className="thumb" aria-hidden="true">
@@ -16,15 +18,17 @@ function VendorCard({ vendor, isSelected, onSelect }) {
           {vendor.isOpen ? "Open now" : "Closed"}
         </span>
 
-        <button
-          type="button"
+        <Link
+          to={`/vendor/${vendor.id}`}
           className="btn"
-          style={{ marginTop: "0.75rem" }}
-          aria-pressed={isSelected}
-          onClick={() => onSelect(vendor.id)}
+          style={{
+            display: "inline-block",
+            marginTop: "0.75rem",
+            textDecoration: "none",
+          }}
         >
-          {isSelected ? "Selected" : "View menu"}
-        </button>
+          View menu
+        </Link>
       </div>
     </article>
   );
