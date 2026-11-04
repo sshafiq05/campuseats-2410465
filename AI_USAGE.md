@@ -23,3 +23,10 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 - What I asked for: Help with React useEffect, fetching vendor data from a JSON file, cart quantity management, checkout form validation, and CSS.
 - What I kept, changed or rejected, and why: I used the code as a starting point and checked how each component connects to App.jsx. I need to replace example vendor data with my own shop information and matric-number-based IDs.
 - One thing the AI got wrong and how I fixed it: I checked that component props and data fields matched between the JSON file and the React components, and corrected any mismatch found during testing.
+
+## Week 4
+
+- Tool(s): ChatGPT
+- What I asked for: Help with implementing custom hooks, Context API, React Router and my personal feature, Daily Special with Countdown.
+- What I kept, changed or rejected, and why: I used the suggested code for useLocalStorage, useVendors, CartProvider, routing and Daily Special. I tested the implementation and adjusted the components to work with my CampusEats vendor data.
+- One thing the AI got wrong and how I fixed it: The initial Daily Special implementation displayed only one special item. I updated it to display a special item for each vendor with a link to its vendor page.
