@@ -1,5 +1,122 @@
 [
   {
+    "id": "2410465-kafe-shafiq",
+    "name": "Kafe Shafiq",
+    "location": "IIUM Gombak",
+    "openHours": "08:00 - 22:00",
+    "isOpen": true,
+    "menu": [
+      {
+        "id": "2410465-m1",
+        "name": "Iced Spanish Latte",
+        "description": "Espresso with fresh milk and a touch of condensed milk, served over ice.",
+        "price": 9.0,
+        "available": true,
+        "category": "Coffee",
+        "popular": true
+      },
+      {
+        "id": "2410465-m2",
+        "name": "Caramel Macchiato",
+        "description": "Espresso layered with steamed milk and sweet caramel sauce.",
+        "price": 9.5,
+        "available": true,
+        "category": "Coffee",
+        "popular": true
+      },
+      {
+        "id": "2410465-m3",
+        "name": "Cafe Latte",
+        "description": "Smooth espresso blended with creamy steamed milk.",
+        "price": 8.0,
+        "available": true,
+        "category": "Coffee",
+        "popular": true
+      },
+      {
+        "id": "2410465-m4",
+        "name": "Matcha Latte",
+        "description": "Japanese matcha blended with fresh milk for a smooth and earthy taste.",
+        "price": 9.0,
+        "available": true,
+        "category": "Coffee",
+        "popular": false
+      },
+      {
+        "id": "2410465-m5",
+        "name": "Chocolate Mocha",
+        "description": "A rich combination of espresso, chocolate and steamed milk.",
+        "price": 9.5,
+        "available": true,
+        "category": "Coffee",
+        "popular": false
+      },
+      {
+        "id": "2410465-m6",
+        "name": "Butter Croissant",
+        "description": "Flaky and buttery French pastry baked until golden.",
+        "price": 6.0,
+        "available": true,
+        "category": "Pastries",
+        "popular": true
+      },
+      {
+        "id": "2410465-m7",
+        "name": "Chocolate Danish",
+        "description": "Buttery laminated pastry filled with rich chocolate.",
+        "price": 7.0,
+        "available": true,
+        "category": "Pastries",
+        "popular": true
+      },
+      {
+        "id": "2410465-m8",
+        "name": "Blueberry Muffin",
+        "description": "Soft and fluffy muffin filled with juicy blueberries.",
+        "price": 6.5,
+        "available": true,
+        "category": "Pastries",
+        "popular": false
+      },
+      {
+        "id": "2410465-m9",
+        "name": "Classic Burnt Cheesecake",
+        "description": "Creamy cheesecake with a caramelised golden top.",
+        "price": 9.0,
+        "available": true,
+        "category": "Pastries",
+        "popular": true
+      },
+      {
+        "id": "2410465-m10",
+        "name": "Classic Chicken Chop",
+        "description": "Grilled chicken served with black pepper sauce, fries and vegetables.",
+        "price": 16.9,
+        "available": true,
+        "category": "Western",
+        "popular": true
+      },
+      {
+        "id": "2410465-m11",
+        "name": "Creamy Mushroom Pasta",
+        "description": "Pasta tossed in creamy mushroom sauce with sliced mushrooms.",
+        "price": 14.9,
+        "available": true,
+        "category": "Western",
+        "popular": true
+      },
+      {
+        "id": "2410465-m12",
+        "name": "Grilled Chicken Sandwich",
+        "description": "Grilled chicken with fresh lettuce, tomatoes and creamy dressing.",
+        "price": 12.9,
+        "available": true,
+        "category": "Western",
+        "popular": false
+      }
+    ]
+  },
+  {
     "id": "2410829-kafe-ali",
     "name": "Kafe Mahallah Ali",
     "location": "Mahallah Ali, Block C",
@@ -338,71 +455,6 @@
         "popular": true,
         "description": "Bold espresso with hot water.",
         "available": true
-      }
-    ]
-  },
-  {
-    "id": "2410465-kafe-shafiq",
-    "name": "Kafe Shafiq",
-    "location": "IIUM Gombak",
-    "openHours": "08:00 - 22:00",
-    "isOpen": true,
-    "menu": [
-      {
-        "id": "2410465-m1",
-        "name": "Nasi Lemak Ayam",
-        "price": 7.5,
-        "category": "Food",
-        "popular": true
-      },
-      {
-        "id": "2410465-m2",
-        "name": "Nasi Goreng Kampung",
-        "price": 8.0,
-        "category": "Food",
-        "popular": true
-      },
-      {
-        "id": "2410465-m3",
-        "name": "Mee Goreng",
-        "price": 6.5,
-        "category": "Food",
-        "popular": false
-      },
-      {
-        "id": "2410465-m4",
-        "name": "Chicken Chop",
-        "price": 12.0,
-        "category": "Food",
-        "popular": true
-      },
-      {
-        "id": "2410465-m5",
-        "name": "French Fries",
-        "price": 4.5,
-        "category": "Snacks",
-        "popular": false
-      },
-      {
-        "id": "2410465-m6",
-        "name": "Iced Milo",
-        "price": 3.5,
-        "category": "Drinks",
-        "popular": true
-      },
-      {
-        "id": "2410465-m7",
-        "name": "Iced Lemon Tea",
-        "price": 3.0,
-        "category": "Drinks",
-        "popular": false
-      },
-      {
-        "id": "2410465-m8",
-        "name": "Chocolate Cake",
-        "price": 5.0,
-        "category": "Dessert",
-        "popular": false
       }
     ]
   }
