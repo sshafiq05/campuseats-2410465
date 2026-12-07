@@ -30,3 +30,10 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 - What I asked for: Help with implementing custom hooks, Context API, React Router and my personal feature, Daily Special with Countdown.
 - What I kept, changed or rejected, and why: I used the suggested code for useLocalStorage, useVendors, CartProvider, routing and Daily Special. I tested the implementation and adjusted the components to work with my CampusEats vendor data.
 - One thing the AI got wrong and how I fixed it: The initial Daily Special implementation displayed only one special item. I updated it to display a special item for each vendor with a link to its vendor page.
+
+## Week 5
+
+- Tool(s): ChatGPT
+- What I asked for: Help with Firebase Authentication setup, implementing AuthProvider and useAuth, creating Login and Register pages, protecting routes using ProtectedRoute, and updating the Header to support login and logout functionality. I also asked for help implementing my personal feature, Daily Special with Countdown, to display personalized specials for signed-in users.
+- What I kept, changed or rejected, and why: I used the AI-generated code as a reference to complete Firebase authentication and update the routing structure. I adapted HomePage.jsx to display "Today's special for [name]" for signed-in users and show a login link to guests. I kept the existing countdown functionality in DailySpecial.jsx.
+- One thing the AI got wrong and how I fixed it: The AI initially assumed that AuthProvider.jsx was missing. However, I discovered that I had misspelled the filename as AuthProvide.jsx. I corrected the filename and checked the import paths to make sure the application could run properly.

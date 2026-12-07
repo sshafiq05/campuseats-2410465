@@ -1,12 +1,16 @@
+import { Link } from "react-router";
+
 import VendorCard from "../components/VendorCard.jsx";
 import DailySpecial from "../components/DailySpecial.jsx";
 import { Loading, ErrorMessage } from "../components/Status.jsx";
 import { useVendors } from "../hooks/useVendors.js";
+import { useAuth } from "../hooks/useAuth.js";
 
 function HomePage() {
   const { vendors, loading, error, reload } = useVendors();
+  const { user, loading: authLoading } = useAuth();
 
-  if (loading) return <Loading />;
+  if (loading || authLoading) return <Loading />;
 
   if (error) {
     return <ErrorMessage message={error} onRetry={reload} />;
@@ -25,17 +29,33 @@ function HomePage() {
   return (
     <>
       <section>
-        <h2 className="section-title">🔥 Today's Daily Specials</h2>
+        {user ? (
+          <>
+            <h2 className="section-title">
+              🔥 Today's special for {user.displayName || user.email}
+            </h2>
 
-        <div className="grid">
-          {dailySpecials.map((special) => (
-            <DailySpecial
-              key={special.item.id}
-              vendor={special.vendor}
-              item={special.item}
-            />
-          ))}
-        </div>
+            <div className="grid">
+              {dailySpecials.map((special) => (
+                <DailySpecial
+                  key={special.item.id}
+                  vendor={special.vendor}
+                  item={special.item}
+                />
+              ))}
+            </div>
+          </>
+        ) : (
+          <>
+            <h2 className="section-title">🔥 Today's Special</h2>
+
+            <p className="muted">Log in to see today's special.</p>
+
+            <Link to="/login" className="btn">
+              Log in
+            </Link>
+          </>
+        )}
       </section>
 
       <section>
