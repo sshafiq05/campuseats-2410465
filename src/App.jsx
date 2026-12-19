@@ -14,6 +14,9 @@ import RegisterPage from "./pages/RegisterPage.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 
+// Week 6 - B2
+import SeedPage from "./pages/SeedPage.jsx";
+
 function App() {
   return (
     <BrowserRouter>
@@ -26,6 +29,11 @@ function App() {
 
               <Route path="login" element={<LoginPage />} />
               <Route path="register" element={<RegisterPage />} />
+
+              {/* Week 6 - Seed Firestore (development only) */}
+              {import.meta.env.DEV && (
+                <Route path="seed" element={<SeedPage />} />
+              )}
 
               {/* Everything inside ProtectedRoute needs a signed-in user */}
               <Route element={<ProtectedRoute />}>

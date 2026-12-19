@@ -3,9 +3,8 @@ import { CartContext } from "./cart-context.js";
 import { useLocalStorage } from "../hooks/useLocalStorage.js";
 
 export function CartProvider({ children }) {
-  // Store cart and orders in localStorage
+  // Cart stays in localStorage
   const [cart, setCart] = useLocalStorage("campuseats-cart", []);
-  const [orders, setOrders] = useLocalStorage("campuseats-orders", []);
 
   // Calculate total quantity
   const count = cart.reduce((sum, line) => sum + line.qty, 0);
@@ -48,34 +47,22 @@ export function CartProvider({ children }) {
     );
   }
 
-  // Place order
-
-  function placeOrder(details) {
-    const newOrder = {
-      ...details,
-      items: cart,
-      total,
-    };
-
-    setOrders((previousOrders) => [...previousOrders, newOrder]);
-
+  // Clear cart after successful order
+  function clearCart() {
     setCart([]);
-
-    return newOrder;
   }
 
   const value = useMemo(
     () => ({
       cart,
-      orders,
       count,
       total,
       addToCart,
       changeQty,
       removeFromCart,
-      placeOrder,
+      clearCart,
     }),
-    [cart, orders, count, total],
+    [cart, count, total],
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

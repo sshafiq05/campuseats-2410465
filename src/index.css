@@ -267,6 +267,28 @@ body {
   border-left: 4px solid #b3261e;
 }
 
+/* Order status tracker */
+.status-steps {
+  display: flex;
+  gap: 0.4rem;
+  list-style: none;
+  padding: 0;
+  flex-wrap: wrap;
+}
+
+.status-steps li {
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: #eef0f3;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.status-steps li.done {
+  background: var(--green);
+  color: #fff;
+}
+
 /* Footer */
 .footer {
   text-align: center;
@@ -297,4 +319,56 @@ body {
   .header {
     padding: 1rem;
   }
+}
+
+/* Orders list */
+.order-list {
+  display: grid;
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Order actions */
+.order-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-top: 0.6rem;
+}
+
+.order-actions input {
+  width: auto;
+}
+
+.btn-small {
+  padding: 0.3rem 0.8rem;
+  font-size: 0.85rem;
+}
+
+/* Daily Special */
+.daily-special {
+  background: #fff8e6;
+  border: 1px solid #f3d58b;
+  border-radius: 8px;
+  padding: 0.6rem;
+  margin: 0.5rem 0;
+}
+
+.special-badge {
+  color: #946200;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.countdown {
+  color: #946200;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.daily-special p {
+  margin: 0.3rem 0 0;
 }

@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router";
 
 import VendorCard from "../components/VendorCard.jsx";
@@ -5,10 +6,41 @@ import DailySpecial from "../components/DailySpecial.jsx";
 import { Loading, ErrorMessage } from "../components/Status.jsx";
 import { useVendors } from "../hooks/useVendors.js";
 import { useAuth } from "../hooks/useAuth.js";
+import { subscribeToMenu } from "../services/vendors.js";
 
 function HomePage() {
   const { vendors, loading, error, reload } = useVendors();
   const { user, loading: authLoading } = useAuth();
+
+  const [menus, setMenus] = useState({});
+  const [menuError, setMenuError] = useState(null);
+
+  // Subscribe to each vendor's menu in real time
+  useEffect(() => {
+    if (vendors.length === 0) {
+      setMenus({});
+      return;
+    }
+
+    const unsubscribes = vendors.map((vendor) =>
+      subscribeToMenu(
+        vendor.id,
+        (items) => {
+          setMenus((prev) => ({
+            ...prev,
+            [vendor.id]: items,
+          }));
+        },
+        (err) => {
+          setMenuError(err.message);
+        },
+      ),
+    );
+
+    return () => {
+      unsubscribes.forEach((unsubscribe) => unsubscribe());
+    };
+  }, [vendors]);
 
   if (loading || authLoading) return <Loading />;
 
@@ -16,15 +48,22 @@ function HomePage() {
     return <ErrorMessage message={error} onRetry={reload} />;
   }
 
-  const dailySpecials = vendors
-    .map((vendor) => {
-      const item = vendor.menu?.find(
-        (item) => item.popular && item.available !== false,
-      );
+  // Get actual Daily Special items from Firestore
+  const dailySpecials = vendors.flatMap((vendor) => {
+    const items = menus[vendor.id] ?? [];
 
-      return item ? { vendor, item } : null;
-    })
-    .filter(Boolean);
+    return items
+      .filter(
+        (item) =>
+          item.special === true &&
+          item.available !== false &&
+          item.specialEndsAt,
+      )
+      .map((item) => ({
+        vendor,
+        item,
+      }));
+  });
 
   return (
     <>
@@ -35,15 +74,21 @@ function HomePage() {
               🔥 Today's special for {user.displayName || user.email}
             </h2>
 
-            <div className="grid">
-              {dailySpecials.map((special) => (
-                <DailySpecial
-                  key={special.item.id}
-                  vendor={special.vendor}
-                  item={special.item}
-                />
-              ))}
-            </div>
+            {menuError && (
+              <p className="field-error">
+                Could not load specials: {menuError}
+              </p>
+            )}
+
+            {dailySpecials.length > 0 ? (
+              <div className="grid">
+                {dailySpecials.map(({ vendor, item }) => (
+                  <DailySpecial key={item.id} vendor={vendor} item={item} />
+                ))}
+              </div>
+            ) : (
+              <p className="muted">No daily specials available right now.</p>
+            )}
           </>
         ) : (
           <>

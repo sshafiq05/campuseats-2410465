@@ -13,3 +13,31 @@ Answer each question in 1–3 sentences, in your own words.
 
 4. Name one benefit of splitting the UI into small components.
    Splitting the UI into small components makes the code easier to understand, maintain, and reuse. For example, the Header and Footer can be managed separately from the menu items in CampusEats.
+
+## Week 6
+
+### 1. Order Process
+
+When I click the Place Order button, the `handleSubmit()` function in `CheckoutForm.jsx` validates the student's information, including name, mahallah and pickup time. If the information is valid, it calls the checkout handler in `CartPage.jsx`, which executes `placeOrders()` from `services/orders.js`. The `placeOrders()` function groups cart items by vendor and uses Firestore `writeBatch()` and `batch.set()` to create one order document for each vendor. Each order contains information such as studentUid, studentName, vendorName, items, total, pickupTime, mahallah, status and createdAt. After the batch is successfully committed, the cart is cleared using `clearCart()` and the student is redirected to the Orders page. On the Orders page, the `useMyOrders()` hook calls `subscribeToMyOrders()`, which uses Firestore `onSnapshot()` to listen for orders belonging to the current student. The snapshot callback updates the orders state using `setOrders(data)`, so new orders appear automatically without manually calling `setOrders()` from the checkout function.
+
+### 2. Firestore Data Structure
+
+The orders collection is stored at the top level because orders need to be accessed and queried independently from vendor documents. This structure allows the application to retrieve all orders belonging to a particular student using the `studentUid` field, even when the orders come from different vendors. Each order also stores a copy of the vendorName and each item's name and price instead of relying only on document IDs. This approach preserves the original order information even if a vendor changes a menu item's name or price later. It also makes the Orders page easier to display because the application can read the order details directly without performing additional queries to retrieve the original menu information. Therefore, this structure is more suitable for maintaining order history and displaying accurate purchase records.
+
+### 3. My Personal Feature - Daily Special with Countdown
+
+My personal feature is Daily Special with Countdown, developed based on the last digit of my matric number, which is 5. The feature stores its data in the Firestore path `vendors/{vendorId}/menu/{itemId}` using the fields `special` and `specialEndsAt`. The `special` field is a Boolean that determines whether a menu item is a daily special, while `specialEndsAt` stores the ending date and time as a Firestore Timestamp. The `HomePage.jsx` component subscribes to each vendor's menu using `subscribeToMenu()` and receives real-time updates through `onSnapshot()`. It filters the menu items using `item.special === true` and displays the selected items through the `DailySpecial` component. The `Countdown` component reads the Firestore Timestamp using the line `const endTime = endsAt.toDate().getTime();` and calculates the remaining time until the promotion ends. The countdown updates every second, while changes to `specialEndsAt` in Firestore are reflected automatically without refreshing the page.
+
+### 4.3 Bugs, Causes and Fixes
+
+\*\*Bug 1: Missing or insufficient permissions
+
+- What happened: The Seed Firestore page displayed a "Missing or insufficient permissions" error when attempting to load demo data.
+- Cause: The Firestore test mode security rules had expired because the configured expiration date had passed.
+- Fix: I updated the expiration date in the Firestore security rules to a later date and published the updated rules. After that, the demo data was successfully written to Firestore.
+
+\*\*Bug 2: Daily Special did not appear on the homepage
+
+- What happened: The Daily Special feature did not appear even though the menu item had been configured as a special in Firestore.
+- Cause: The homepage was not correctly integrated with the Firestore menu data, and the existing MenuItemCard component was not the component used to display the homepage's Daily Special section.
+- Fix: I updated `HomePage.jsx` to subscribe to each vendor's menu using `subscribeToMenu()` and filter items using the `special` field. I also integrated the `DailySpecial` and `Countdown` components to display the special item and its remaining promotion time.

@@ -37,3 +37,10 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 - What I asked for: Help with Firebase Authentication setup, implementing AuthProvider and useAuth, creating Login and Register pages, protecting routes using ProtectedRoute, and updating the Header to support login and logout functionality. I also asked for help implementing my personal feature, Daily Special with Countdown, to display personalized specials for signed-in users.
 - What I kept, changed or rejected, and why: I used the AI-generated code as a reference to complete Firebase authentication and update the routing structure. I adapted HomePage.jsx to display "Today's special for [name]" for signed-in users and show a login link to guests. I kept the existing countdown functionality in DailySpecial.jsx.
 - One thing the AI got wrong and how I fixed it: The AI initially assumed that AuthProvider.jsx was missing. However, I discovered that I had misspelled the filename as AuthProvide.jsx. I corrected the filename and checked the import paths to make sure the application could run properly.
+
+## Week 6
+
+- Tool(s): ChatGPT.
+- What I asked for: Help with integrating Cloud Firestore into CampusEats, implementing CRUD operations, real-time menu and order updates, and developing my personal feature, Daily Special with Countdown.
+- What I kept, changed or rejected, and why: I kept the guidance for Firestore services, onSnapshot listeners, order management and the Daily Special implementation. I adapted the code to my existing CampusEats project structure to preserve the previous features.
+- One thing the AI got wrong and how I fixed it: The AI initially suggested integrating the Daily Special countdown into MenuItemCard.jsx. However, my actual homepage used DailySpecial.jsx instead. I corrected the integration in HomePage.jsx and DailySpecial.jsx after checking the existing project files.
