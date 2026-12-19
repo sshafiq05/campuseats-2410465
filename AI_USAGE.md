@@ -44,3 +44,10 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 - What I asked for: Help with integrating Cloud Firestore into CampusEats, implementing CRUD operations, real-time menu and order updates, and developing my personal feature, Daily Special with Countdown.
 - What I kept, changed or rejected, and why: I kept the guidance for Firestore services, onSnapshot listeners, order management and the Daily Special implementation. I adapted the code to my existing CampusEats project structure to preserve the previous features.
 - One thing the AI got wrong and how I fixed it: The AI initially suggested integrating the Daily Special countdown into MenuItemCard.jsx. However, my actual homepage used DailySpecial.jsx instead. I corrected the integration in HomePage.jsx and DailySpecial.jsx after checking the existing project files.
+
+## Week 7
+
+- Tool(s): ChatGPT
+- What I asked for: I used ChatGPT to understand and implement Firestore Security Rules for users, vendors, menu items and orders. I also asked for help testing access permissions using the Rules Playground and completing my personal feature, Daily Special with Countdown, by allowing vendors to set a daily special and its end time from the dashboard.
+- What I kept, changed or rejected, and why: I kept the guidance for implementing vendor menu controls, saving the special end time as a Firestore Timestamp, and testing student permissions. I adapted the code to my existing CampusEats project structure and tested that the Daily Special appeared on the homepage with a working countdown. I also published the Firestore rules and tested that a student could not update the `specialEndsAt` field.
+- One thing the AI got wrong and how I fixed it: An initial code suggestion caused a duplicate Firebase import in `vendors.js`, resulting in a Vite error. I fixed it by consolidating the Firestore imports into one import statement and checking the application again.

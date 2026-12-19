@@ -12,6 +12,9 @@ import {
 
 import { db } from "../firebase.js";
 
+// Week 7: Order statuses
+export const STATUSES = ["Received", "Preparing", "Ready", "Collected"];
+
 // Place orders: one order per vendor
 export async function placeOrders(user, cart, details) {
   const byVendor = new Map();
@@ -36,6 +39,9 @@ export async function placeOrders(user, cart, details) {
 
       vendorId,
       vendorName: lines[0].item.vendorName,
+
+      // Week 7: Identify the vendor owner
+      vendorOwnerUid: lines[0].item.vendorOwnerUid ?? null,
 
       items: lines.map(({ item, qty }) => ({
         itemId: item.id,
@@ -76,6 +82,30 @@ export function subscribeToMyOrders(uid, onData, onError) {
     onError,
   );
 }
+
+// Week 7: Listen to vendor's incoming orders
+export function subscribeToVendorOrders(ownerUid, onData, onError) {
+  const q = query(
+    collection(db, "orders"),
+    where("vendorOwnerUid", "==", ownerUid),
+  );
+
+  return onSnapshot(
+    q,
+    (snapshot) =>
+      onData(
+        snapshot.docs.map((d) => ({
+          id: d.id,
+          ...d.data(),
+        })),
+      ),
+    onError,
+  );
+}
+
+// Week 7: Update order status
+export const updateOrderStatus = (orderId, status) =>
+  updateDoc(doc(db, "orders", orderId), { status });
 
 // Update pickup time
 export function changePickupTime(orderId, pickupTime) {

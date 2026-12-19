@@ -372,3 +372,22 @@ body {
 .daily-special p {
   margin: 0.3rem 0 0;
 }
+
+/* Menu item photo */
+.photo {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: var(--radius);
+  margin-bottom: 0.5rem;
+}
+
+/* Menu item photos */
+.photo {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: var(--radius);
+  margin-bottom: 0.75rem;
+  display: block;
+}

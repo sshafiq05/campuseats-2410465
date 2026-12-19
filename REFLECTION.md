@@ -41,3 +41,34 @@ My personal feature is Daily Special with Countdown, developed based on the last
 - What happened: The Daily Special feature did not appear even though the menu item had been configured as a special in Firestore.
 - Cause: The homepage was not correctly integrated with the Firestore menu data, and the existing MenuItemCard component was not the component used to display the homepage's Daily Special section.
 - Fix: I updated `HomePage.jsx` to subscribe to each vendor's menu using `subscribeToMenu()` and filter items using the `special` field. I also integrated the `DailySpecial` and `Countdown` components to display the special item and its remaining promotion time.
+
+## Week 7
+
+### 1. Explain one Firestore security rule line by line
+
+**Menu rule:**
+
+```javascript
+match /menu/{itemId} {
+  allow read: if true;
+  allow write: if isAdmin() ||
+    (signedIn() && vendorOwner(vendorId) == request.auth.uid);
+}
+```
+
+The `match /menu/{itemId}` statement identifies each menu item document inside a vendor's menu subcollection. The `allow read: if true` rule allows anyone to view menu items, including users who are not signed in. The `allow write` rule allows an administrator to create, update or delete menu items. It also allows a signed-in vendor to write menu items only when their authenticated UID matches the vendor's `ownerUid`. Students cannot modify menu items because they are not administrators or owners of the vendor. This ensures that only authorised users can manage menu data.
+
+### 2. Who can read and write each collection?
+
+| Collection                | Who can read?                                                                                 | Who can write?                                                                                                                                                                                                                            |
+| ------------------------- | --------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `users`                   | The account owner and admin.                                                                  | The user can create their own profile as a student and update it without changing their role. Admin can create, update and delete user documents.                                                                                         |
+| `vendors`                 | Everyone can read approved vendors. The owner and admin can also read their vendor documents. | The vendor owner can update their own vendor document under the security conditions. Admin can create, update and delete vendor documents.                                                                                                |
+| `vendors/{vendorId}/menu` | Everyone, including students and visitors.                                                    | Only the vendor owner and admin can create, update or delete menu items.                                                                                                                                                                  |
+| `orders`                  | The student who placed the order, the vendor owner and admin.                                 | Students can create their own orders and update only the permitted pickup time or delete their own orders while the status is `Received`. The vendor owner can update the order status. Admin has access according to the security rules. |
+
+These permissions ensure that each collection can only be accessed or modified by authorised users according to their roles.
+
+### 3. Why is hiding vendor buttons in React not enough?
+
+Hiding vendor buttons in React only changes what users can see on the interface. It does not prevent students from accessing Firestore directly through the browser console or other tools. A student could still attempt to update a menu price by calling Firestore functions directly. Firestore Security Rules provide the actual protection because every database request is checked against the published rules. If the authenticated user's UID does not match the vendor's owner UID and the user is not an admin, the write request is rejected. Therefore, security must be enforced at the database level rather than relying only on frontend restrictions.

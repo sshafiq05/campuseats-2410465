@@ -28,9 +28,11 @@ function VendorPage() {
     );
   }
 
+  // Week 7: Carry vendor owner information to each menu item
   const items = menu.map((item) => ({
     ...item,
     vendorName: vendor.name,
+    vendorOwnerUid: vendor.ownerUid ?? null,
   }));
 
   return (
