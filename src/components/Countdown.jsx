@@ -1,18 +1,15 @@
 import { useEffect, useState } from "react";
+import { formatCountdown } from "../features.js";
 
 function Countdown({ endsAt }) {
-  const [remaining, setRemaining] = useState(0);
+  const [now, setNow] = useState(Date.now());
 
   useEffect(() => {
     if (!endsAt) return;
 
-    const endTime = endsAt.toDate().getTime();
-
-    function updateCountdown() {
-      const difference = Math.max(0, endTime - Date.now());
-
-      setRemaining(difference);
-    }
+    const updateCountdown = () => {
+      setNow(Date.now());
+    };
 
     updateCountdown();
 
@@ -23,22 +20,15 @@ function Countdown({ endsAt }) {
 
   if (!endsAt) return null;
 
-  if (remaining <= 0) {
+  const endTime = endsAt.toDate().getTime();
+
+  const countdownText = formatCountdown(endTime, now);
+
+  if (countdownText === "Ended") {
     return <span>Special ended</span>;
   }
 
-  const totalSeconds = Math.floor(remaining / 1000);
-
-  const days = Math.floor(totalSeconds / 86400);
-  const hours = Math.floor((totalSeconds % 86400) / 3600);
-  const minutes = Math.floor((totalSeconds % 3600) / 60);
-  const seconds = totalSeconds % 60;
-
-  return (
-    <span className="countdown">
-      Ends in: {days}d {hours}h {minutes}m {seconds}s
-    </span>
-  );
+  return <span className="countdown">Ends in: {countdownText}</span>;
 }
 
 export default Countdown;
