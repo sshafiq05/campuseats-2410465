@@ -1,3 +1,4 @@
+import { memo } from "react";
 import Countdown from "./Countdown.jsx";
 
 function MenuItemCard({ item, onAdd }) {
@@ -40,4 +41,4 @@ function MenuItemCard({ item, onAdd }) {
   );
 }
 
-export default MenuItemCard;
+export default memo(MenuItemCard);

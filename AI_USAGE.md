@@ -51,3 +51,13 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 - What I asked for: I used ChatGPT to understand and implement Firestore Security Rules for users, vendors, menu items and orders. I also asked for help testing access permissions using the Rules Playground and completing my personal feature, Daily Special with Countdown, by allowing vendors to set a daily special and its end time from the dashboard.
 - What I kept, changed or rejected, and why: I kept the guidance for implementing vendor menu controls, saving the special end time as a Firestore Timestamp, and testing student permissions. I adapted the code to my existing CampusEats project structure and tested that the Daily Special appeared on the homepage with a working countdown. I also published the Firestore rules and tested that a student could not update the `specialEndsAt` field.
 - One thing the AI got wrong and how I fixed it: An initial code suggestion caused a duplicate Firebase import in `vendors.js`, resulting in a Vite error. I fixed it by consolidating the Firestore imports into one import statement and checking the application again.
+
+## Week 8
+
+- Tool(s): ChatGPT, React DevTools Profiler, Vitest, Firebase CLI and Visual Studio Code.
+
+- What I asked for: I used ChatGPT to understand React performance profiling, component optimization, automated testing with Vitest, Firebase Hosting configuration and my Daily Special Countdown feature. I also asked for guidance on integrating pure functions and writing unit tests for my personal feature.
+
+- What I kept, changed or rejected, and why: I kept the suggestions for using memoization, lazy loading, Vitest and React Testing Library. I adapted the testing code and countdown formatting function to match my existing CampusEats components. I also configured Firebase Hosting manually using my personal Firebase project and deployed the production build.
+
+- One thing the AI got wrong and how I fixed it: The initial testing guidance focused on testing the countdown formatting function separately without immediately connecting it to the existing React component. I reviewed my existing `Countdown.jsx` and integrated the tested `formatCountdown()` function into it. I then ran all 15 tests and the production build again to verify the changes.

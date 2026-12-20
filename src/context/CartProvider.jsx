@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useCallback, useMemo } from "react";
 import { CartContext } from "./cart-context.js";
 import { useLocalStorage } from "../hooks/useLocalStorage.js";
 
@@ -6,54 +6,65 @@ export function CartProvider({ children }) {
   // Cart stays in localStorage
   const [cart, setCart] = useLocalStorage("campuseats-cart", []);
 
-  // Calculate total quantity
-  const count = cart.reduce((sum, line) => sum + line.qty, 0);
-
-  // Calculate total price
-  const total = cart.reduce((sum, line) => sum + line.item.price * line.qty, 0);
-
   // Add item or increase quantity
-  function addToCart(item) {
-    setCart((previousCart) => {
-      const existingLine = previousCart.find(
-        (line) => line.item.id === item.id,
-      );
-
-      if (existingLine) {
-        return previousCart.map((line) =>
-          line.item.id === item.id ? { ...line, qty: line.qty + 1 } : line,
+  const addToCart = useCallback(
+    (item) => {
+      setCart((previousCart) => {
+        const existingLine = previousCart.find(
+          (line) => line.item.id === item.id,
         );
-      }
 
-      return [...previousCart, { item, qty: 1 }];
-    });
-  }
+        if (existingLine) {
+          return previousCart.map((line) =>
+            line.item.id === item.id ? { ...line, qty: line.qty + 1 } : line,
+          );
+        }
+
+        return [...previousCart, { item, qty: 1 }];
+      });
+    },
+    [setCart],
+  );
 
   // Change item quantity
-  function changeQty(itemId, delta) {
-    setCart((previousCart) =>
-      previousCart
-        .map((line) =>
-          line.item.id === itemId ? { ...line, qty: line.qty + delta } : line,
-        )
-        .filter((line) => line.qty > 0),
-    );
-  }
+  const changeQty = useCallback(
+    (itemId, delta) => {
+      setCart((previousCart) =>
+        previousCart
+          .map((line) =>
+            line.item.id === itemId ? { ...line, qty: line.qty + delta } : line,
+          )
+          .filter((line) => line.qty > 0),
+      );
+    },
+    [setCart],
+  );
 
   // Remove item from cart
-  function removeFromCart(itemId) {
-    setCart((previousCart) =>
-      previousCart.filter((line) => line.item.id !== itemId),
-    );
-  }
+  const removeFromCart = useCallback(
+    (itemId) => {
+      setCart((previousCart) =>
+        previousCart.filter((line) => line.item.id !== itemId),
+      );
+    },
+    [setCart],
+  );
 
   // Clear cart after successful order
-  function clearCart() {
+  const clearCart = useCallback(() => {
     setCart([]);
-  }
+  }, [setCart]);
 
-  const value = useMemo(
-    () => ({
+  // Calculate cart values and memoize context value
+  const value = useMemo(() => {
+    const count = cart.reduce((sum, line) => sum + line.qty, 0);
+
+    const total = cart.reduce(
+      (sum, line) => sum + line.item.price * line.qty,
+      0,
+    );
+
+    return {
       cart,
       count,
       total,
@@ -61,9 +72,8 @@ export function CartProvider({ children }) {
       changeQty,
       removeFromCart,
       clearCart,
-    }),
-    [cart, count, total],
-  );
+    };
+  }, [cart, addToCart, changeQty, removeFromCart, clearCart]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }

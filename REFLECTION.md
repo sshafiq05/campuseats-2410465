@@ -72,3 +72,39 @@ These permissions ensure that each collection can only be accessed or modified b
 ### 3. Why is hiding vendor buttons in React not enough?
 
 Hiding vendor buttons in React only changes what users can see on the interface. It does not prevent students from accessing Firestore directly through the browser console or other tools. A student could still attempt to update a menu price by calling Firestore functions directly. Firestore Security Rules provide the actual protection because every database request is checked against the published rules. If the authenticated user's UID does not match the vendor's owner UID and the user is not an admin, the write request is rejected. Therefore, security must be enforced at the database level rather than relying only on frontend restrictions.
+
+## Week 8
+
+### 1. Tests
+
+I implemented four test suites using Vitest and React Testing Library, with a total of 15 passing tests.
+
+The Checkout Validation tests check valid and invalid student information, including name length, empty mahallah and pickup time restrictions.
+
+The ProtectedRoute tests check whether unauthenticated users are redirected to the login page, authenticated users can access protected pages, and loading states are displayed correctly.
+
+The MenuItemCard tests verify menu item details, add-to-cart functionality and unavailable item handling.
+
+Finally, the Daily Special Countdown tests verify the remaining time formatting, including two hours and five minutes, less than one minute and an expired countdown.
+
+### 2. Deployment
+
+I deployed my CampusEats application using Firebase Hosting under my personal Firebase project, `campuseats-2410465`.
+
+First, I ran `npm run build` to generate the production files in the `dist` directory. I then configured Firebase Hosting using `firebase init hosting`, selected my existing Firebase project and configured `dist` as the public directory with a single-page application rewrite.
+
+After verifying the configuration, I deployed the application using `firebase deploy --only hosting`.
+
+My live website is https://campuseats-2410465.web.app.
+
+One problem I encountered was that Firebase initially reported that my directory was not a Firebase project when I tried to select it using `firebase use`. I fixed this by initializing Firebase Hosting from my project directory and associating it with my existing Firebase project.
+
+### 3. One Thing I Would Change
+
+One decision I would make differently is to start measuring and optimizing application performance earlier in the development process.
+
+Initially, I focused more on implementing features before investigating unnecessary component re-renders and bundle size.
+
+During Week 8, I used React DevTools Profiler to inspect component rendering and applied performance improvements such as memoization and lazy loading.
+
+If I could do it again, I would profile the application after implementing each major feature. This would help me identify performance issues earlier and avoid making several optimization changes close to the deadline.

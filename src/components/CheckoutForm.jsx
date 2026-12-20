@@ -11,7 +11,7 @@ const MAHALLAHS = [
   "Zubair",
 ];
 
-function validate(values) {
+export function validate(values) {
   const errors = {};
 
   if (values.name.trim().length < 3) {

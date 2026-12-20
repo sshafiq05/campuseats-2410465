@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route } from "react-router";
 
 import { AuthProvider } from "./context/AuthProvider.jsx";
@@ -15,48 +16,52 @@ import NotFoundPage from "./pages/NotFoundPage.jsx";
 
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import RoleRoute from "./components/RoleRoute.jsx";
+import { Loading } from "./components/Status.jsx";
 
-import SeedPage from "./pages/SeedPage.jsx";
-import BecomeVendorPage from "./pages/BecomeVendorPage.jsx";
-import DashboardPage from "./pages/DashboardPage.jsx";
+// Lazy loading for rarely used pages
+const SeedPage = lazy(() => import("./pages/SeedPage.jsx"));
+const BecomeVendorPage = lazy(() => import("./pages/BecomeVendorPage.jsx"));
+const DashboardPage = lazy(() => import("./pages/DashboardPage.jsx"));
 
 function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
         <CartProvider>
-          <Routes>
-            <Route element={<Layout />}>
-              {/* Public pages */}
-              <Route index element={<HomePage />} />
-              <Route path="vendor/:id" element={<VendorPage />} />
+          <Suspense fallback={<Loading />}>
+            <Routes>
+              <Route element={<Layout />}>
+                {/* Public pages */}
+                <Route index element={<HomePage />} />
+                <Route path="vendor/:id" element={<VendorPage />} />
 
-              <Route path="login" element={<LoginPage />} />
-              <Route path="register" element={<RegisterPage />} />
+                <Route path="login" element={<LoginPage />} />
+                <Route path="register" element={<RegisterPage />} />
 
-              {/* Week 6 - Seed Firestore */}
-              {import.meta.env.DEV && (
-                <Route path="seed" element={<SeedPage />} />
-              )}
+                {/* Week 6 - Seed Firestore */}
+                {import.meta.env.DEV && (
+                  <Route path="seed" element={<SeedPage />} />
+                )}
 
-              {/* Week 7 - Become a Vendor */}
-              <Route path="become-vendor" element={<BecomeVendorPage />} />
+                {/* Week 7 - Become a Vendor */}
+                <Route path="become-vendor" element={<BecomeVendorPage />} />
 
-              {/* Protected pages */}
-              <Route element={<ProtectedRoute />}>
-                <Route path="cart" element={<CartPage />} />
-                <Route path="orders" element={<OrdersPage />} />
+                {/* Protected pages */}
+                <Route element={<ProtectedRoute />}>
+                  <Route path="cart" element={<CartPage />} />
+                  <Route path="orders" element={<OrdersPage />} />
+                </Route>
+
+                {/* Week 7 - Vendor Dashboard */}
+                <Route element={<RoleRoute roles={["vendor"]} />}>
+                  <Route path="dashboard" element={<DashboardPage />} />
+                </Route>
+
+                {/* 404 */}
+                <Route path="*" element={<NotFoundPage />} />
               </Route>
-
-              {/* Week 7 - Vendor Dashboard */}
-              <Route element={<RoleRoute roles={["vendor"]} />}>
-                <Route path="dashboard" element={<DashboardPage />} />
-              </Route>
-
-              {/* 404 */}
-              <Route path="*" element={<NotFoundPage />} />
-            </Route>
-          </Routes>
+            </Routes>
+          </Suspense>
         </CartProvider>
       </AuthProvider>
     </BrowserRouter>
